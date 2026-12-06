@@ -8,13 +8,9 @@ import {
   DEPARTURES_MORNING,
   EMAIL,
   HOTLINES,
-  PRICE_BACK_SEAT,
-  PRICE_FRONT_SEAT,
-  PRICE_MIDDLE_SEAT,
-  PRICE_WHOLE_CAR,
   WORKING_HOURS,
-  formatVnd,
 } from "@/lib/data";
+import { PriceTable } from "@/components/PriceDisplay";
 
 export const metadata: Metadata = {
   title: "Giới thiệu nhà xe Trung Thành Limousine | Hà Nội – Hạ Long – Vân Đồn",
@@ -167,42 +163,7 @@ export default function GioiThieuPage() {
             gia đình có thể thuê cả xe với giá trọn gói một chuyến.
           </p>
           <div className="mt-5 overflow-hidden rounded-2xl ring-1 ring-slate-200">
-            <table className="w-full text-left text-sm sm:text-base">
-              <tbody>
-                <tr className="border-b border-slate-100">
-                  <td className="px-5 py-3 font-semibold text-slate-700">
-                    Ghế đầu
-                  </td>
-                  <td className="px-5 py-3 text-right font-bold text-navy">
-                    {formatVnd(PRICE_FRONT_SEAT)}
-                  </td>
-                </tr>
-                <tr className="border-b border-slate-100">
-                  <td className="px-5 py-3 font-semibold text-slate-700">
-                    Ghế cuối
-                  </td>
-                  <td className="px-5 py-3 text-right font-bold text-navy">
-                    {formatVnd(PRICE_BACK_SEAT)}
-                  </td>
-                </tr>
-                <tr className="border-b border-slate-100">
-                  <td className="px-5 py-3 font-semibold text-slate-700">
-                    Ghế giữa (VIP)
-                  </td>
-                  <td className="px-5 py-3 text-right font-bold text-navy">
-                    {formatVnd(PRICE_MIDDLE_SEAT)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 font-semibold text-slate-700">
-                    Thuê cả xe (9 chỗ)
-                  </td>
-                  <td className="px-5 py-3 text-right font-bold text-navy">
-                    {formatVnd(PRICE_WHOLE_CAR)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <PriceTable />
           </div>
 
           <h2 className="mt-9 text-xl font-bold text-navy sm:text-2xl">

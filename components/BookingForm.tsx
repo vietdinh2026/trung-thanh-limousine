@@ -4,14 +4,10 @@ import { useMemo, useState } from "react";
 import {
   BOOKING_NOTICE,
   DEPARTURE_TIMES,
-  PRICE_FRONT_SEAT,
-  PRICE_BACK_SEAT,
-  PRICE_MIDDLE_SEAT,
-  PRICE_WHOLE_CAR,
   ROUTES,
-  SEAT_TIERS,
   formatVnd,
 } from "@/lib/data";
+import { useTicketPrices } from "@/components/PriceDisplay";
 
 type SeatChoice = "front" | "back" | "middle" | "whole";
 
@@ -25,19 +21,33 @@ export default function BookingForm() {
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [bookingCode, setBookingCode] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const { seatTiers, wholeCar } = useTicketPrices();
   const route = ROUTES.find((r) => r.id === routeId) ?? ROUTES[0];
   const isWholeCar = seatChoice === "whole";
+  // Loại ghế đang chọn phải có trong bảng giá hiện hành (admin có thể tắt
+  // 1 loại ghế) — nếu không còn thì dùng loại đầu tiên trong bảng giá.
+  const effectiveSeatChoice =
+    seatChoice === "whole"
+      ? "whole"
+      : seatTiers.some((t) => t.id === seatChoice)
+        ? seatChoice
+        : (seatTiers[0]?.id ?? "middle");
+  const wholeCarPrice = wholeCar?.price ?? 3000000;
+  const wholeCarLabel = wholeCar?.label ?? "Thuê cả xe";
   const unitPrice = isWholeCar
-    ? PRICE_WHOLE_CAR
-    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.price ?? PRICE_MIDDLE_SEAT);
-  const total = isWholeCar ? PRICE_WHOLE_CAR : unitPrice * seats;
+    ? wholeCarPrice
+    : (seatTiers.find((t) => t.id === effectiveSeatChoice)?.price ?? 300000);
+  const total = isWholeCar ? wholeCarPrice : unitPrice * seats;
   const seatLabel = isWholeCar
-    ? "Thuê cả xe"
-    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.label ?? "Ghế giữa (VIP)");
+    ? wholeCarLabel
+    : (seatTiers.find((t) => t.id === effectiveSeatChoice)?.label ??
+      "Ghế giữa (VIP)");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) {
       setError("Vui lòng nhập họ tên của bạn.");
@@ -54,11 +64,47 @@ export default function BookingForm() {
       return;
     }
     setError("");
-    setDone(true);
+    setSubmitting(true);
+    try {
+      // Lưu đơn vào Supabase qua API route. Khi Supabase chưa được cấu
+      // hình (hoặc lưu lỗi), API trả lỗi — form vẫn hiện panel xác nhận
+      // như cũ để không bao giờ gãy trải nghiệm đặt vé.
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          route: routeId,
+          departure_date: date,
+          departure_time: time,
+          seat_type: effectiveSeatChoice,
+          seats: isWholeCar ? 1 : seats,
+          customer_name: name.trim(),
+          phone: phone.replace(/[\s.]/g, ""),
+          total_price: total,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { id?: string };
+        if (typeof data.id === "string" && data.id.length >= 8) {
+          setBookingCode(data.id.slice(0, 8).toUpperCase());
+        }
+      } else {
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        console.error("Lưu đơn đặt vé thất bại:", data?.error ?? res.status);
+      }
+    } catch (err) {
+      console.error("Lưu đơn đặt vé thất bại:", err);
+    } finally {
+      setSubmitting(false);
+      setDone(true);
+    }
   }
 
   function reset() {
     setDone(false);
+    setBookingCode("");
     setName("");
     setPhone("");
     setDate("");
@@ -80,6 +126,11 @@ export default function BookingForm() {
         <h3 className="mt-3 text-xl font-bold text-emerald-800">
           Đã nhận yêu cầu đặt vé của bạn!
         </h3>
+        {bookingCode && (
+          <p className="mx-auto mt-3 w-fit rounded-full bg-navy px-4 py-1.5 text-sm font-bold text-white">
+            Mã đơn của bạn: {bookingCode}
+          </p>
+        )}
         <dl className="mx-auto mt-5 max-w-md space-y-2 text-left text-sm text-slate-700">
           <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
             <dt className="font-semibold">Tuyến xe</dt>
@@ -97,7 +148,7 @@ export default function BookingForm() {
             <dt className="font-semibold">Ghế</dt>
             <dd>
               {isWholeCar
-                ? `Thuê cả xe – ${formatVnd(PRICE_WHOLE_CAR)}`
+                ? `${wholeCarLabel} – ${formatVnd(wholeCarPrice)}`
                 : `${seats} ghế ${seatLabel.toLowerCase()} × ${formatVnd(unitPrice)}`}
             </dd>
           </div>
@@ -137,8 +188,7 @@ export default function BookingForm() {
           Đặt vé Limousine
         </h2>
         <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-gold-dark">
-          Ghế đầu {formatVnd(PRICE_FRONT_SEAT)} · Ghế cuối{" "}
-          {formatVnd(PRICE_BACK_SEAT)} · Ghế giữa (VIP) {formatVnd(PRICE_MIDDLE_SEAT)}
+          {seatTiers.map((t) => `${t.label} ${formatVnd(t.price)}`).join(" · ")}
         </span>
       </div>
 
@@ -199,18 +249,20 @@ export default function BookingForm() {
           </label>
           <select
             id="seatType"
-            value={seatChoice}
+            value={effectiveSeatChoice}
             onChange={(e) => setSeatChoice(e.target.value as SeatChoice)}
             className={inputClass}
           >
-            {SEAT_TIERS.map((t) => (
+            {seatTiers.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.label} – {formatVnd(t.price)}
               </option>
             ))}
-            <option value="whole">
-              Thuê cả xe – {formatVnd(PRICE_WHOLE_CAR)}
-            </option>
+            {wholeCar && (
+              <option value="whole">
+                {wholeCar.label} – {formatVnd(wholeCar.price)}
+              </option>
+            )}
           </select>
         </div>
 
@@ -270,9 +322,10 @@ export default function BookingForm() {
         <div className="flex items-end sm:col-span-2 lg:col-span-2">
           <button
             type="submit"
-            className="w-full rounded-xl bg-gold px-6 py-3 text-base font-bold text-navy shadow transition hover:bg-gold-light sm:w-auto sm:px-10"
+            disabled={submitting}
+            className="w-full rounded-xl bg-gold px-6 py-3 text-base font-bold text-navy shadow transition hover:bg-gold-light disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:px-10"
           >
-            Đặt vé ngay →
+            {submitting ? "Đang gửi yêu cầu…" : "Đặt vé ngay →"}
           </button>
         </div>
       </div>

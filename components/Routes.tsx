@@ -1,12 +1,6 @@
 import Image from "next/image";
-import {
-  PRICE_BACK_SEAT,
-  PRICE_FRONT_SEAT,
-  PRICE_MIDDLE_SEAT,
-  PRICE_WHOLE_CAR,
-  ROUTES,
-  formatVnd,
-} from "@/lib/data";
+import { ROUTES } from "@/lib/data";
+import { RoutePrice } from "@/components/PriceDisplay";
 
 export default function Routes() {
   return (
@@ -88,30 +82,9 @@ export default function Routes() {
               </dl>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                <div>
-                  <p className="text-sm text-slate-500">
-                    Ghế đầu{" "}
-                    <strong className="text-base text-navy">
-                      {formatVnd(PRICE_FRONT_SEAT)}
-                    </strong>
-                    {" · "}Ghế cuối{" "}
-                    <strong className="text-base text-navy">
-                      {formatVnd(PRICE_BACK_SEAT)}
-                    </strong>
-                  </p>
-                  <p className="text-sm text-slate-500">
-                    Ghế giữa (VIP){" "}
-                    <strong className="text-base text-navy">
-                      {formatVnd(PRICE_MIDDLE_SEAT)}
-                    </strong>
-                    {" · "}Thuê cả xe{" "}
-                    <strong className="text-base text-navy">
-                      {formatVnd(PRICE_WHOLE_CAR)}
-                    </strong>
-                  </p>
-                </div>
+                <RoutePrice />
                 <a
-                  href="#dat-ve"
+                  href="/dat-ve"
                   className="rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-700"
                 >
                   Đặt vé →

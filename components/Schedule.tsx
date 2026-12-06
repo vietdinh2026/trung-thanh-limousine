@@ -2,13 +2,8 @@ import Image from "next/image";
 import {
   DEPARTURES_AFTERNOON,
   DEPARTURES_MORNING,
-  PRICE_BACK_SEAT,
-  PRICE_FRONT_SEAT,
-  PRICE_MIDDLE_SEAT,
-  PRICE_WHOLE_CAR,
-  ROUTES,
-  formatVnd,
 } from "@/lib/data";
+import { SchedulePriceTable } from "@/components/PriceDisplay";
 
 export default function Schedule() {
   return (
@@ -33,50 +28,7 @@ export default function Schedule() {
             <h3 className="bg-navy px-5 py-3.5 text-base font-bold text-white">
               Bảng báo giá vé
             </h3>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
-                    <th className="px-5 py-3 font-semibold">Tuyến đường</th>
-                    <th className="px-5 py-3 font-semibold">Khoảng cách</th>
-                    <th className="px-5 py-3 font-semibold">Thời gian</th>
-                    <th className="px-5 py-3 font-semibold">Ghế đầu</th>
-                    <th className="px-5 py-3 font-semibold">Ghế cuối</th>
-                    <th className="px-5 py-3 font-semibold">Ghế giữa (VIP)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROUTES.map((route) => (
-                    <tr
-                      key={route.id}
-                      className="border-b border-slate-100 last:border-0"
-                    >
-                      <td className="px-5 py-3.5 font-semibold text-navy">
-                        {route.name}
-                      </td>
-                      <td className="px-5 py-3.5">{route.distance}</td>
-                      <td className="px-5 py-3.5">{route.duration}</td>
-                      <td className="px-5 py-3.5 font-bold text-navy">
-                        {formatVnd(PRICE_FRONT_SEAT)}
-                      </td>
-                      <td className="px-5 py-3.5 font-bold text-navy">
-                        {formatVnd(PRICE_BACK_SEAT)}
-                      </td>
-                      <td className="px-5 py-3.5 font-bold text-gold-dark">
-                        {formatVnd(PRICE_MIDDLE_SEAT)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="border-t border-slate-100 bg-gold/10 px-5 py-3 text-sm font-semibold text-navy">
-              Thuê cả xe:{" "}
-              <span className="font-bold text-gold-dark">
-                {formatVnd(PRICE_WHOLE_CAR)}
-              </span>{" "}
-              /xe (Limousine 9 chỗ)
-            </p>
+            <SchedulePriceTable />
             <p className="px-5 py-3 text-xs leading-relaxed text-slate-500">
               Loại xe: Limousine 9 chỗ bản thượng đỉnh. Đón/trả tận nơi tại Hà
               Nội; Hạ Long &amp; Vân Đồn đón/trả tận nơi, điểm giới hạn là

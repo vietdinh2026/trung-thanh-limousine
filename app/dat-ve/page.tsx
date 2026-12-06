@@ -6,10 +6,8 @@ import {
   DEPARTURES_AFTERNOON,
   DEPARTURES_MORNING,
   HOTLINES,
-  PRICE_WHOLE_CAR,
-  SEAT_TIERS,
-  formatVnd,
 } from "@/lib/data";
+import { PriceTable } from "@/components/PriceDisplay";
 
 export const metadata: Metadata = {
   title: "Đặt vé xe Limousine Trung Thành | Hà Nội – Hạ Long – Vân Đồn",
@@ -82,25 +80,9 @@ export default function DatVePage() {
 
           <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-200">
             <h2 className="text-base font-bold text-navy">Bảng giá vé</h2>
-            <dl className="mt-3 space-y-2 text-sm text-slate-700">
-              {SEAT_TIERS.map((tier) => (
-                <div
-                  key={tier.id}
-                  className="flex justify-between gap-4 border-b border-slate-100 pb-2"
-                >
-                  <dt className="font-semibold">{tier.label}</dt>
-                  <dd className="font-bold text-navy">
-                    {formatVnd(tier.price)}
-                  </dd>
-                </div>
-              ))}
-              <div className="flex justify-between gap-4">
-                <dt className="font-semibold">Thuê cả xe</dt>
-                <dd className="font-bold text-navy">
-                  {formatVnd(PRICE_WHOLE_CAR)}
-                </dd>
-              </div>
-            </dl>
+            <div className="mt-3">
+              <PriceTable />
+            </div>
           </div>
 
           <div className="rounded-2xl bg-navy p-6 text-white shadow-md">
