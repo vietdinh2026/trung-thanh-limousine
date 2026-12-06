@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ROUTES, formatVnd } from "@/lib/data";
@@ -86,6 +86,8 @@ export default function AdminPage() {
   const [savingIds, setSavingIds] = useState<Record<string, boolean>>({});
   const [prices, setPrices] = useState<PriceRow[]>([]);
   const [pricesError, setPricesError] = useState("");
+  const [pricesSuccess, setPricesSuccess] = useState("");
+  const pricesSuccessTimer = useRef<number | null>(null);
   const [priceDrafts, setPriceDrafts] = useState<
     Record<string, { label: string; price: string }>
   >({});
@@ -259,6 +261,11 @@ export default function AdminPage() {
   ) {
     setPriceSavingIds((prev) => ({ ...prev, [id]: true }));
     setPricesError("");
+    setPricesSuccess("");
+    if (pricesSuccessTimer.current !== null) {
+      window.clearTimeout(pricesSuccessTimer.current);
+      pricesSuccessTimer.current = null;
+    }
     try {
       const res = await fetch("/api/admin/prices", {
         method: "PATCH",
@@ -276,6 +283,11 @@ export default function AdminPage() {
       setPrices((prev) =>
         prev.map((p) => (p.id === id ? (data.price as PriceRow) : p)),
       );
+      setPricesSuccess("Đã lưu giá vé ✓");
+      pricesSuccessTimer.current = window.setTimeout(() => {
+        setPricesSuccess("");
+        pricesSuccessTimer.current = null;
+      }, 3000);
     } catch (err) {
       console.error("Cập nhật giá vé thất bại:", err);
       setPricesError("Không cập nhật được giá vé. Vui lòng thử lại.");
@@ -487,6 +499,14 @@ export default function AdminPage() {
                   className="mt-3 rounded-lg bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700"
                 >
                   {pricesError}
+                </p>
+              )}
+              {pricesSuccess && (
+                <p
+                  role="status"
+                  className="mt-3 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-700"
+                >
+                  {pricesSuccess}
                 </p>
               )}
               {prices.length === 0 ? (

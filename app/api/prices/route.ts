@@ -10,6 +10,12 @@ export const dynamic = "force-dynamic";
 // GET /api/prices — bảng giá vé công khai (anon SELECT, RLS cho phép).
 // Dùng cho BookingForm, bảng giá, thẻ tuyến... Khi Supabase chưa cấu
 // hình hoặc bảng trống/lỗi thì trả về giá mặc định theo bảng giá thật.
+// BẮT BUỘC no-store: Vercel/CDN từng cache bản giá cũ (ghế cuối 280000,
+// VIP 300000) trong khi DB đã đổi — giá sửa trong /admin phải hiện ngay.
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate",
+  Pragma: "no-cache",
+};
 export async function GET() {
   const supabase = getSupabase();
   if (supabase) {
@@ -19,7 +25,10 @@ export async function GET() {
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
     if (!error && data && data.length > 0) {
-      return NextResponse.json({ prices: data });
+      return NextResponse.json(
+        { prices: data },
+        { headers: NO_STORE_HEADERS },
+      );
     }
     // Log tạm để chẩn đoán vì sao đọc Supabase thất bại (không ghi key).
     console.error("[prices] Supabase query failed or empty:", {
@@ -31,5 +40,8 @@ export async function GET() {
   } else {
     console.error("[prices] Supabase client is null (env missing)");
   }
-  return NextResponse.json({ prices: DEFAULT_PRICE_ROWS, fallback: true });
+  return NextResponse.json(
+    { prices: DEFAULT_PRICE_ROWS, fallback: true },
+    { headers: NO_STORE_HEADERS },
+  );
 }
