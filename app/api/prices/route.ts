@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { DEFAULT_PRICE_ROWS } from "@/lib/prices";
 import { getSupabase } from "@/lib/supabase";
 
+// Bảng giá phải đọc trực tiếp từ Supabase mỗi lần gọi — không được
+// prerender tĩnh lúc build (giá sửa trong /admin phải hiện ngay, và lỗi
+// lúc build sẽ đóng băng thành dữ liệu cũ).
+export const dynamic = "force-dynamic";
+
 // GET /api/prices — bảng giá vé công khai (anon SELECT, RLS cho phép).
 // Dùng cho BookingForm, bảng giá, thẻ tuyến... Khi Supabase chưa cấu
 // hình hoặc bảng trống/lỗi thì trả về giá mặc định theo bảng giá thật.
