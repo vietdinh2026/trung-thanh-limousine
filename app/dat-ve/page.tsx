@@ -12,7 +12,7 @@ import { PriceTable } from "@/components/PriceDisplay";
 export const metadata: Metadata = {
   title: "Đặt vé xe Limousine Trung Thành | Hà Nội – Hạ Long – Vân Đồn",
   description:
-    "Đặt vé xe Limousine Trung Thành tuyến Hà Nội ⇔ Hạ Long ⇔ Vân Đồn và Nội Bài ⇔ Hạ Long ⇔ Vân Đồn. Xe DCAR Solati Limousine 9 chỗ, 10 chuyến/ngày từ 03:00 đến 19:00. Giá ghế đầu 260.000đ, ghế cuối 280.000đ, ghế giữa (VIP) 300.000đ, thuê cả xe 3.000.000đ. Tổng đài gọi lại xác nhận sau 1-5 phút.",
+    "Đặt vé xe Limousine Trung Thành tuyến Hà Nội – Hạ Long – Vân Đồn 2 chiều. Xe DCAR Solati Limousine 9 chỗ, 10 chuyến/ngày từ 03:00 đến 19:00. Giá ghế đầu 260.000đ, ghế cuối 280.000đ, ghế giữa (VIP) 300.000đ, thuê cả xe 3.000.000đ. Tổng đài gọi lại xác nhận sau 1-5 phút.",
   keywords: [
     "đặt vé limousine Hà Nội Hạ Long",
     "đặt vé xe Vân Đồn",
@@ -51,8 +51,8 @@ export default function DatVePage() {
             Đặt vé xe Limousine Trung Thành
           </h1>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-            Tuyến Hà Nội ⇔ Hạ Long ⇔ Vân Đồn và Nội Bài ⇔ Hạ Long ⇔ Vân Đồn.
-            Gửi yêu cầu đặt vé, tổng đài sẽ gọi lại xác nhận sau 1-5 phút.
+            Tuyến Hà Nội – Hạ Long – Vân Đồn, chạy 2 chiều. Gửi yêu cầu đặt
+            vé, tổng đài sẽ gọi lại xác nhận sau 1-5 phút.
           </p>
         </div>
 

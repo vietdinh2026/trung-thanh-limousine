@@ -84,36 +84,6 @@ export const ROUTES: Route[] = [
     image: "/images/route-1.jpg",
     imageAlt: "Xe Limousine Trung Thành tuyến Vân Đồn – Hạ Long – Hà Nội",
   },
-  {
-    id: "noi-bai-ha-long-van-don",
-    name: "Nội Bài → Hạ Long → Vân Đồn",
-    shortName: "Nội Bài – Hạ Long – Vân Đồn",
-    from: "Nội Bài",
-    to: "Vân Đồn",
-    distance: "160km – 200km",
-    duration: "Khoảng 2,5 đến 3 tiếng",
-    frequency: "10 chuyến/ngày, 03:00 – 19:00",
-    pickup:
-      "Hà Nội: đón/trả tận nơi. Hạ Long & Vân Đồn: đón/trả tận nơi, điểm giới hạn là Cảng Ao Tiên.",
-    path: "Nội Bài → Cao tốc 5B Hà Nội – Hải Phòng → Cầu Bạch Đằng → Hạ Long → Vân Đồn",
-    image: "/images/route-2.jpg",
-    imageAlt: "Xe Limousine Trung Thành tuyến Nội Bài – Hạ Long – Vân Đồn",
-  },
-  {
-    id: "van-don-ha-long-noi-bai",
-    name: "Vân Đồn → Hạ Long → Nội Bài",
-    shortName: "Vân Đồn – Hạ Long – Nội Bài",
-    from: "Vân Đồn",
-    to: "Nội Bài",
-    distance: "160km – 200km",
-    duration: "Khoảng 2,5 đến 3 tiếng",
-    frequency: "10 chuyến/ngày, 03:00 – 19:00",
-    pickup:
-      "Vân Đồn: đón/trả tận nơi, điểm giới hạn là Cảng Ao Tiên. Hạ Long & Nội Bài: đón/trả tận nơi.",
-    path: "Vân Đồn → Hạ Long → Cầu Bạch Đằng → Cao tốc 5B Hà Nội – Hải Phòng → Nội Bài",
-    image: "/images/route-2.jpg",
-    imageAlt: "Xe Limousine Trung Thành tuyến Vân Đồn – Hạ Long – Nội Bài",
-  },
 ];
 
 // Giờ khởi hành: 10 chuyến cố định mỗi ngày theo bảng lịch chạy mới nhất

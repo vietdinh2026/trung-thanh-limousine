@@ -9,9 +9,8 @@ export default function Footer() {
             TRUNG THÀNH <span className="text-gold-light">LIMOUSINE</span>
           </p>
           <p className="mt-3 text-sm leading-relaxed text-white/70">
-            {COMPANY_NAME} — chuyên vận chuyển hành khách tuyến Hà Nội ⇔ Hạ
-            Long ⇔ Vân Đồn và Nội Bài ⇔ Hạ Long ⇔ Vân Đồn bằng xe DCAR Solati
-            Limousine 9 chỗ.
+            {COMPANY_NAME} — chuyên vận chuyển hành khách tuyến Hà Nội – Hạ
+            Long – Vân Đồn bằng xe DCAR Solati Limousine 9 chỗ.
           </p>
         </div>
 
@@ -57,8 +56,9 @@ export default function Footer() {
             Tuyến xe
           </h3>
           <ul className="mt-3 space-y-2 text-sm text-white/85">
-            <li>Trung Thành Limousine tuyến Hà Nội ⇔ Hạ Long ⇔ Vân Đồn</li>
-            <li>Trung Thành Limousine tuyến Nội Bài ⇔ Hạ Long ⇔ Vân Đồn</li>
+            <li>
+              Trung Thành Limousine tuyến Hà Nội – Hạ Long – Vân Đồn (2 chiều)
+            </li>
             <li>Hoạt động từ {WORKING_HOURS}</li>
           </ul>
         </div>

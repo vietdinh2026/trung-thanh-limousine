@@ -15,7 +15,7 @@ import { PriceTable } from "@/components/PriceDisplay";
 export const metadata: Metadata = {
   title: "Giới thiệu nhà xe Trung Thành Limousine | Hà Nội – Hạ Long – Vân Đồn",
   description:
-    "Giới thiệu nhà xe Trung Thành Limousine tuyến Hà Nội ⇔ Hạ Long ⇔ Vân Đồn và Nội Bài ⇔ Hạ Long ⇔ Vân Đồn. Xe DCAR Solati Limousine 9 chỗ bản thượng đỉnh đời mới 2021, 10 chuyến/ngày từ 03:00 đến 19:00, đón trả tận nơi. Giá ghế đầu 260.000đ, ghế cuối 280.000đ, ghế giữa (VIP) 300.000đ, thuê cả xe 3.000.000đ.",
+    "Giới thiệu nhà xe Trung Thành Limousine tuyến Hà Nội – Hạ Long – Vân Đồn 2 chiều. Xe DCAR Solati Limousine 9 chỗ bản thượng đỉnh đời mới 2021, 10 chuyến/ngày từ 03:00 đến 19:00, đón trả tận nơi. Giá ghế đầu 260.000đ, ghế cuối 280.000đ, ghế giữa (VIP) 300.000đ, thuê cả xe 3.000.000đ.",
   keywords: [
     "giới thiệu Trung Thành Limousine",
     "nhà xe Hà Nội Hạ Long",
@@ -123,17 +123,17 @@ export default function GioiThieuPage() {
             Tuyến đường và lịch chạy
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-700">
-            Tuyến chính của nhà xe là Hà Nội ⇔ Hạ Long ⇔ Vân Đồn, cùng tuyến
-            Nội Bài ⇔ Hạ Long ⇔ Vân Đồn phục vụ hành khách bay đến sân bay Nội
-            Bài. Lộ trình đi theo Hà Nội ⇔ Cao tốc 5B Hà Nội – Hải Phòng ⇔ Cầu
-            Bạch Đằng ⇔ Hạ Long ⇔ Vân Đồn, quãng đường khoảng 160–200km, thời
-            gian di chuyển khoảng 2,5 đến 3 tiếng tùy điểm đón trả.
+            Tuyến chính của nhà xe là Hà Nội – Hạ Long – Vân Đồn, chạy 2 chiều
+            mỗi ngày. Lộ trình đi theo Hà Nội → Cao tốc 5B Hà Nội – Hải Phòng
+            → Cầu Bạch Đằng → Hạ Long → Vân Đồn, quãng đường khoảng
+            160–200km, thời gian di chuyển khoảng 2,5 đến 3 tiếng tùy điểm đón
+            trả.
           </p>
           <p className="mt-3 text-base leading-relaxed text-slate-700">
             Mỗi ngày xe chạy 10 chuyến cố định: buổi sáng 03:00, 05:00, 07:00,
             09:00, 11:00; buổi chiều 13:00, 15:00, 17:00, 18:00, 19:00. Giờ
             chạy cố định giúp hành khách chủ động sắp xếp lịch trình, đặc biệt
-            là những chuyến bay sớm ở Nội Bài hay lịch trình du lịch Hạ Long.
+            là lịch trình du lịch Hạ Long.
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
