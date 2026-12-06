@@ -16,6 +16,15 @@ export async function GET() {
     if (!error && data && data.length > 0) {
       return NextResponse.json({ prices: data });
     }
+    // Log tạm để chẩn đoán vì sao đọc Supabase thất bại (không ghi key).
+    console.error("[prices] Supabase query failed or empty:", {
+      message: error?.message ?? null,
+      code: error?.code ?? null,
+      status: (error as { status?: number } | null)?.status ?? null,
+      rows: data?.length ?? 0,
+    });
+  } else {
+    console.error("[prices] Supabase client is null (env missing)");
   }
   return NextResponse.json({ prices: DEFAULT_PRICE_ROWS, fallback: true });
 }
