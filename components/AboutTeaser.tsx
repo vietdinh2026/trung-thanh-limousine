@@ -28,15 +28,15 @@ export default function AboutTeaser() {
             Trung Thành Limousine — “hàng không mặt đất 5 sao”
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
-            Nhà xe Trung Thành chạy tuyến Hà Nội – Hạ Long – Vân Đồn và Nội
-            Bài – Hạ Long – Vân Đồn bằng xe Dcar Solati đời mới 2021, dòng
-            DCAR Solati Limousine 9 chỗ bản thượng đỉnh. Mỗi ngày 10 chuyến cố
-            định, từ 03:00 đến 19:00, đón trả tận nơi.
+            Nhà xe Trung Thành chạy tuyến Hà Nội – Hạ Long – Vân Đồn 2 chiều
+            bằng xe Dcar Solati đời mới 2021, dòng DCAR Solati Limousine 9 chỗ
+            bản thượng đỉnh. Mỗi ngày 10 chuyến cố định, từ 03:00 đến 19:00,
+            đón trả tận nơi.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
             Nhà xe được vận hành bởi CÔNG TY TNHH VÀ DU LỊCH QUẢNG NINH, chuyên
-            đưa đón hành khách tận nơi Vân Đồn – Hạ Long – Hà Nội – Nội Bài và
-            ngược lại.
+            đưa đón hành khách tận nơi Vân Đồn – Hạ Long – Hà Nội và ngược
+            lại.
           </p>
           <a
             href="/gioi-thieu"

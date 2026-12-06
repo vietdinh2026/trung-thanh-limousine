@@ -75,8 +75,7 @@ export default function Interior() {
             Limousine 9 chỗ, chuẩn xe VIP
           </h3>
           <p className="mt-2 text-sm text-white/85">
-            Tuyến Hà Nội – Hạ Long – Vân Đồn · Tuyến Nội Bài – Hạ Long – Vân
-            Đồn · Đón trả tận nơi
+            Tuyến Hà Nội – Hạ Long – Vân Đồn (2 chiều) · Đón trả tận nơi
           </p>
         </div>
         <a

@@ -74,7 +74,7 @@ export default function DatVePage() {
               {DEPARTURES_AFTERNOON.join(" · ")}
             </p>
             <p className="mt-2 text-sm text-slate-500">
-              Tuyến Hà Nội – Hạ Long – Vân Đồn và Nội Bài – Hạ Long – Vân Đồn.
+              Tuyến Hà Nội – Hạ Long – Vân Đồn, chạy 2 chiều.
             </p>
           </div>
 

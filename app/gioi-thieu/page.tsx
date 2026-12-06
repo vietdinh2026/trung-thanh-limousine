@@ -57,8 +57,8 @@ export default function GioiThieuPage() {
 
           <p className="mt-5 text-base leading-relaxed text-slate-700">
             Trung Thành Limousine là nhà xe chạy tuyến Hà Nội – Hạ Long – Vân
-            Đồn và Nội Bài – Hạ Long – Vân Đồn, phục vụ hành khách đi lại giữa
-            thủ đô Hà Nội và tỉnh Quảng Ninh bằng xe limousine 9 chỗ. Mỗi ngày
+            Đồn 2 chiều, phục vụ hành khách đi lại giữa thủ đô Hà Nội và tỉnh
+            Quảng Ninh bằng xe limousine 9 chỗ. Mỗi ngày
             nhà xe chạy 10 chuyến cố định, từ chuyến sớm nhất lúc 03:00 đến
             chuyến muộn nhất lúc 19:00, đón trả tận nơi để hành khách không
             phải mất thêm thời gian di chuyển ra bến xe.
@@ -70,8 +70,7 @@ export default function GioiThieuPage() {
           <p className="mt-3 text-base leading-relaxed text-slate-700">
             Xe Limousine Trung Thành được vận hành bởi CÔNG TY TNHH VÀ DU LỊCH
             QUẢNG NINH — đơn vị chuyên vận chuyển hàng hóa siêu tốc, đưa đón
-            hành khách tận nơi Vân Đồn – Hạ Long – Hà Nội – Nội Bài và ngược
-            lại. Nhà xe định vị dịch vụ của mình là “hàng không mặt đất 5
+            hành khách tận nơi Vân Đồn – Hạ Long – Hà Nội và ngược lại. Nhà xe định vị dịch vụ của mình là “hàng không mặt đất 5
             sao”: hành khách đặt vé, được đón tận nơi, ngồi xe limousine đời
             mới và trả tận điểm đến.
           </p>
