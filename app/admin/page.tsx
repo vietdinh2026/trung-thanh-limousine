@@ -32,6 +32,7 @@ type PriceRow = {
 
 type Phase = "loading" | "setup" | "login" | "ready";
 type StatusFilter = "all" | "processed" | "unprocessed";
+type AdminTab = "bookings" | "prices";
 
 const SEAT_LABELS: Record<string, string> = {
   front: "Ghế đầu",
@@ -79,6 +80,7 @@ export default function AdminPage() {
   const [listError, setListError] = useState("");
   const [loadingList, setLoadingList] = useState(false);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [adminTab, setAdminTab] = useState<AdminTab>("bookings");
   const [dateFilter, setDateFilter] = useState("");
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [savingIds, setSavingIds] = useState<Record<string, boolean>>({});
@@ -306,16 +308,21 @@ export default function AdminPage() {
     { id: "processed", label: "Đã xử lý", count: counts.processed },
   ];
 
+  const adminTabs: { id: AdminTab; label: string }[] = [
+    { id: "bookings", label: "Đơn đặt vé" },
+    { id: "prices", label: "Bảng giá vé" },
+  ];
+
   return (
     <div className="min-h-screen bg-slate-100">
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="text-2xl font-extrabold text-navy sm:text-3xl">
-          Quản lý đơn đặt vé
+          Quản trị
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Trang nội bộ của nhà xe Trung Thành Limousine — đơn mới nhất hiện
-          trước.
+          Trang nội bộ của nhà xe Trung Thành Limousine — đơn đặt vé và bảng
+          giá vé.
         </p>
 
         {phase === "loading" && (
@@ -433,56 +440,29 @@ export default function AdminPage() {
         {phase === "ready" && (
           <>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <div className="flex flex-wrap gap-2">
-                {filterTabs.map((tab) => (
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label="Mục quản trị"
+              >
+                {adminTabs.map((t) => (
                   <button
-                    key={tab.id}
+                    key={t.id}
                     type="button"
-                    onClick={() => setStatusFilter(tab.id)}
-                    aria-pressed={statusFilter === tab.id}
+                    role="tab"
+                    aria-selected={adminTab === t.id}
+                    onClick={() => setAdminTab(t.id)}
                     className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-                      statusFilter === tab.id
+                      adminTab === t.id
                         ? "bg-navy text-white"
                         : "bg-white text-navy ring-1 ring-slate-300 hover:bg-slate-50"
                     }`}
                   >
-                    {tab.label} ({tab.count})
+                    {t.label}
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="filter-date"
-                  className="text-sm font-semibold text-slate-700"
-                >
-                  Ngày đi:
-                </label>
-                <input
-                  id="filter-date"
-                  type="date"
-                  value={dateFilter}
-                  onChange={(e) => setDateFilter(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/40"
-                />
-                {dateFilter && (
-                  <button
-                    type="button"
-                    onClick={() => setDateFilter("")}
-                    className="rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50"
-                  >
-                    ✕ Xóa lọc
-                  </button>
-                )}
-              </div>
               <div className="ml-auto flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void loadBookings()}
-                  disabled={loadingList}
-                  className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50 disabled:opacity-60"
-                >
-                  ↻ Tải lại
-                </button>
                 <button
                   type="button"
                   onClick={() => void handleLogout()}
@@ -493,6 +473,7 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {adminTab === "prices" && (
             <section className="mt-6 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 sm:p-6">
               <h2 className="text-lg font-bold text-navy">Bảng giá vé</h2>
               <p className="mt-1 text-sm text-slate-600">
@@ -608,6 +589,63 @@ export default function AdminPage() {
                 </ul>
               )}
             </section>
+            )}
+
+            {adminTab === "bookings" && (
+              <>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap gap-2">
+                    {filterTabs.map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setStatusFilter(tab.id)}
+                        aria-pressed={statusFilter === tab.id}
+                        className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                          statusFilter === tab.id
+                            ? "bg-navy text-white"
+                            : "bg-white text-navy ring-1 ring-slate-300 hover:bg-slate-50"
+                        }`}
+                      >
+                        {tab.label} ({tab.count})
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <label
+                      htmlFor="filter-date"
+                      className="text-sm font-semibold text-slate-700"
+                    >
+                      Ngày đi:
+                    </label>
+                    <input
+                      id="filter-date"
+                      type="date"
+                      value={dateFilter}
+                      onChange={(e) => setDateFilter(e.target.value)}
+                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/40"
+                    />
+                    {dateFilter && (
+                      <button
+                        type="button"
+                        onClick={() => setDateFilter("")}
+                        className="rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50"
+                      >
+                        ✕ Xóa lọc
+                      </button>
+                    )}
+                  </div>
+                  <div className="ml-auto flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void loadBookings()}
+                      disabled={loadingList}
+                      className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50 disabled:opacity-60"
+                    >
+                      ↻ Tải lại
+                    </button>
+                  </div>
+                </div>
 
             {listError && (
               <p
@@ -756,6 +794,8 @@ export default function AdminPage() {
                   </li>
                 ))}
               </ul>
+            )}
+              </>
             )}
           </>
         )}
