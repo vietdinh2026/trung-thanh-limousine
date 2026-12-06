@@ -81,7 +81,10 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
-        © 2026 Trung Thành Limousine – {WEBSITE}. Bảo lưu mọi quyền.
+        © 2026 Trung Thành Limousine – {WEBSITE}. Bảo lưu mọi quyền. ·{" "}
+        <a href="/admin" className="hover:text-white">
+          Quản trị
+        </a>
       </div>
     </footer>
   );
