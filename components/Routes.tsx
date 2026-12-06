@@ -100,7 +100,7 @@ export default function Routes() {
                     </strong>
                   </p>
                   <p className="text-sm text-slate-500">
-                    Ghế giữa{" "}
+                    Ghế giữa (VIP){" "}
                     <strong className="text-base text-navy">
                       {formatVnd(PRICE_MIDDLE_SEAT)}
                     </strong>

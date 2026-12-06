@@ -32,7 +32,7 @@ export default function Hero() {
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
             Xe DCAR Solati Limousine 9 chỗ, đón trả tận nơi, 10 chuyến cố định
-            mỗi ngày từ 03:00 đến 19:00. Giá ghế đầu 260.000đ, ghế giữa
+            mỗi ngày từ 03:00 đến 19:00. Giá ghế đầu 260.000đ, ghế giữa (VIP)
             300.000đ.
           </p>
         </div>

@@ -19,7 +19,7 @@ export const WORKING_HOURS = "04:00 – 22:00 hàng ngày";
 // Bảng giá theo bảng báo giá mới nhất của nhà xe (bao-gia.png, 2026-12-06)
 export const PRICE_FRONT_SEAT = 260000; // Ghế đầu
 export const PRICE_BACK_SEAT = 280000; // Ghế cuối
-export const PRICE_MIDDLE_SEAT = 300000; // Ghế giữa
+export const PRICE_MIDDLE_SEAT = 300000; // Ghế giữa (VIP)
 export const PRICE_WHOLE_CAR = 3000000; // Thuê cả xe
 
 export type SeatTier = {
@@ -31,7 +31,7 @@ export type SeatTier = {
 export const SEAT_TIERS: SeatTier[] = [
   { id: "front", label: "Ghế đầu", price: PRICE_FRONT_SEAT },
   { id: "back", label: "Ghế cuối", price: PRICE_BACK_SEAT },
-  { id: "middle", label: "Ghế giữa", price: PRICE_MIDDLE_SEAT },
+  { id: "middle", label: "Ghế giữa (VIP)", price: PRICE_MIDDLE_SEAT },
 ];
 
 export function formatVnd(n: number): string {

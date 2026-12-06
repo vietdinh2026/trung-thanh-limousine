@@ -72,7 +72,7 @@ export default function Footer() {
             online để tổng đài gọi lại xác nhận sau 1-5 phút.
           </p>
           <a
-            href="#dat-ve"
+            href="/dat-ve"
             className="mt-4 inline-block rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-light"
           >
             Đặt vé ngay →

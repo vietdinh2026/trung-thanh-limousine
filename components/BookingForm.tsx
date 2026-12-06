@@ -35,7 +35,7 @@ export default function BookingForm() {
   const total = isWholeCar ? PRICE_WHOLE_CAR : unitPrice * seats;
   const seatLabel = isWholeCar
     ? "Thuê cả xe"
-    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.label ?? "Ghế giữa");
+    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.label ?? "Ghế giữa (VIP)");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -138,7 +138,7 @@ export default function BookingForm() {
         </h2>
         <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-gold-dark">
           Ghế đầu {formatVnd(PRICE_FRONT_SEAT)} · Ghế cuối{" "}
-          {formatVnd(PRICE_BACK_SEAT)} · Ghế giữa {formatVnd(PRICE_MIDDLE_SEAT)}
+          {formatVnd(PRICE_BACK_SEAT)} · Ghế giữa (VIP) {formatVnd(PRICE_MIDDLE_SEAT)}
         </span>
       </div>
 

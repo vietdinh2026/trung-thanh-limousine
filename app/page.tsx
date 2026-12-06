@@ -4,7 +4,7 @@ import Routes from "@/components/Routes";
 import Schedule from "@/components/Schedule";
 import Interior from "@/components/Interior";
 import WhyUs from "@/components/WhyUs";
-import News from "@/components/News";
+import AboutTeaser from "@/components/AboutTeaser";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 
@@ -18,7 +18,7 @@ export default function Home() {
         <Schedule />
         <Interior />
         <WhyUs />
-        <News />
+        <AboutTeaser />
         <Faq />
       </main>
       <Footer />

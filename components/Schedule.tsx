@@ -42,7 +42,7 @@ export default function Schedule() {
                     <th className="px-5 py-3 font-semibold">Thời gian</th>
                     <th className="px-5 py-3 font-semibold">Ghế đầu</th>
                     <th className="px-5 py-3 font-semibold">Ghế cuối</th>
-                    <th className="px-5 py-3 font-semibold">Ghế giữa</th>
+                    <th className="px-5 py-3 font-semibold">Ghế giữa (VIP)</th>
                   </tr>
                 </thead>
                 <tbody>

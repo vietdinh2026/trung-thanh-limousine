@@ -1,14 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { href: "#trang-chu", label: "Trang chủ" },
-  { href: "#tuyen-xe", label: "Tuyến xe & Giá vé" },
-  { href: "#lich-trinh", label: "Lịch trình" },
-  { href: "#noi-that", label: "Nội thất xe" },
-  { href: "#tin-tuc", label: "Tin tức" },
-  { href: "#lien-he", label: "Liên hệ" },
+  { href: "/#trang-chu", label: "Trang chủ" },
+  { href: "/gioi-thieu", label: "Giới thiệu" },
+  { href: "/#tuyen-xe", label: "Tuyến xe & Giá vé" },
+  { href: "/#lich-trinh", label: "Lịch trình" },
+  { href: "/#noi-that", label: "Nội thất xe" },
+  { href: "/dat-ve", label: "Đặt vé" },
+  { href: "/#lien-he", label: "Liên hệ" },
 ];
 
 export default function Header() {
@@ -17,10 +19,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-navy text-white shadow-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#trang-chu" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-xl font-bold text-navy">
-            TT
-          </span>
+        <a href="/" className="flex items-center gap-2.5">
+          <Image
+            src="/images/logo.png"
+            alt="Logo Trung Thành Limousine"
+            width={88}
+            height={40}
+            priority
+            className="h-10 w-auto shrink-0"
+          />
           <span className="leading-tight">
             <span className="block text-base font-bold tracking-wide sm:text-lg">
               TRUNG THÀNH <span className="text-gold-light">LIMOUSINE</span>

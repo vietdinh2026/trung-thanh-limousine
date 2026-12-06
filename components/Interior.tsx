@@ -80,7 +80,7 @@ export default function Interior() {
           </p>
         </div>
         <a
-          href="#dat-ve"
+          href="/dat-ve"
           className="inline-block shrink-0 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-light"
         >
           Đặt vé ngay →
