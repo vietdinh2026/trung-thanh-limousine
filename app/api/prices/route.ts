@@ -6,6 +6,10 @@ import { getSupabase } from "@/lib/supabase";
 // prerender tĩnh lúc build (giá sửa trong /admin phải hiện ngay, và lỗi
 // lúc build sẽ đóng băng thành dữ liệu cũ).
 export const dynamic = "force-dynamic";
+// revalidate = 0: fetch bên trong route (supabase-js) cũng không được
+// cache — chỉ force-dynamic thôi chưa đủ, Next.js vẫn cache fetch của
+// PostgREST nên /api/prices từng trả giá cũ dù DB đã đổi.
+export const revalidate = 0;
 
 // GET /api/prices — bảng giá vé công khai (anon SELECT, RLS cho phép).
 // Dùng cho BookingForm, bảng giá, thẻ tuyến... Khi Supabase chưa cấu

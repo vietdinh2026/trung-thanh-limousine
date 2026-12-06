@@ -7,6 +7,12 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 let cached: SupabaseClient | null | undefined;
 
+// fetch không cache: Next.js tự cache fetch của supabase-js (PostgREST)
+// nên bảng giá cũ cứ được trả lại dù DB đã đổi. Ép no-store ở đây để
+// mọi lần đọc qua client anon đều là dữ liệu mới nhất.
+const noStoreFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, cache: "no-store" });
+
 export function getSupabase(): SupabaseClient | null {
   if (cached !== undefined) return cached;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -15,7 +21,9 @@ export function getSupabase(): SupabaseClient | null {
     cached = null;
     return null;
   }
-  cached = createClient(url, anonKey);
+  cached = createClient(url, anonKey, {
+    global: { fetch: noStoreFetch },
+  });
   return cached;
 }
 
@@ -37,6 +45,7 @@ export function getSupabaseAdmin(): SupabaseClient | null {
   }
   adminCached = createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: noStoreFetch },
   });
   return adminCached;
 }
