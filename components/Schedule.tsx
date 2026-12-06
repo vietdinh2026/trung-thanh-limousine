@@ -1,8 +1,11 @@
 import Image from "next/image";
 import {
-  DEPARTURE_TIMES,
+  DEPARTURES_AFTERNOON,
+  DEPARTURES_MORNING,
+  PRICE_BACK_SEAT,
   PRICE_FRONT_SEAT,
-  PRICE_VIP_SEAT,
+  PRICE_MIDDLE_SEAT,
+  PRICE_WHOLE_CAR,
   ROUTES,
   formatVnd,
 } from "@/lib/data";
@@ -19,8 +22,8 @@ export default function Schedule() {
             Bảng giá & lịch trình xe chạy hàng ngày
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-            Nhà xe Trung Thành Limousine chạy đều mỗi giờ, từ 4h sáng đến 20h
-            tối, tất cả các ngày trong tuần.
+            Nhà xe Trung Thành Limousine chạy 10 chuyến cố định mỗi ngày, từ
+            03:00 sáng đến 19:00 tối, tất cả các ngày trong tuần.
           </p>
         </div>
 
@@ -38,7 +41,8 @@ export default function Schedule() {
                     <th className="px-5 py-3 font-semibold">Khoảng cách</th>
                     <th className="px-5 py-3 font-semibold">Thời gian</th>
                     <th className="px-5 py-3 font-semibold">Ghế đầu</th>
-                    <th className="px-5 py-3 font-semibold">Ghế VIP</th>
+                    <th className="px-5 py-3 font-semibold">Ghế cuối</th>
+                    <th className="px-5 py-3 font-semibold">Ghế giữa</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -55,14 +59,24 @@ export default function Schedule() {
                       <td className="px-5 py-3.5 font-bold text-navy">
                         {formatVnd(PRICE_FRONT_SEAT)}
                       </td>
+                      <td className="px-5 py-3.5 font-bold text-navy">
+                        {formatVnd(PRICE_BACK_SEAT)}
+                      </td>
                       <td className="px-5 py-3.5 font-bold text-gold-dark">
-                        {formatVnd(PRICE_VIP_SEAT)}
+                        {formatVnd(PRICE_MIDDLE_SEAT)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="border-t border-slate-100 bg-gold/10 px-5 py-3 text-sm font-semibold text-navy">
+              Thuê cả xe:{" "}
+              <span className="font-bold text-gold-dark">
+                {formatVnd(PRICE_WHOLE_CAR)}
+              </span>{" "}
+              /xe (Limousine 9 chỗ)
+            </p>
             <p className="px-5 py-3 text-xs leading-relaxed text-slate-500">
               Loại xe: Limousine 9 chỗ bản thượng đỉnh. Đón/trả tận nơi tại Hà
               Nội; Hạ Long &amp; Vân Đồn đón/trả tận nơi, điểm giới hạn là
@@ -75,20 +89,41 @@ export default function Schedule() {
             <h3 className="bg-navy px-5 py-3.5 text-base font-bold text-white">
               Giờ xe chạy mỗi ngày
             </h3>
-            <div className="p-5">
-              <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4">
-                {DEPARTURE_TIMES.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-lg bg-slate-100 px-2 py-2 text-center text-sm font-bold text-navy"
-                  >
-                    {t}
-                  </span>
-                ))}
+            <div className="space-y-4 p-5">
+              <div>
+                <p className="mb-2 text-sm font-bold uppercase tracking-wider text-gold-dark">
+                  Sáng
+                </p>
+                <div className="grid grid-cols-5 gap-2">
+                  {DEPARTURES_MORNING.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-lg bg-slate-100 px-1 py-2 text-center text-sm font-bold text-navy"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                1 tiếng/1 chuyến, từ <strong>4h đến 20h</strong>. Tổng đài đặt
-                vé:{" "}
+              <div>
+                <p className="mb-2 text-sm font-bold uppercase tracking-wider text-gold-dark">
+                  Chiều
+                </p>
+                <div className="grid grid-cols-5 gap-2">
+                  {DEPARTURES_AFTERNOON.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-lg bg-slate-100 px-1 py-2 text-center text-sm font-bold text-navy"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                10 chuyến cố định/ngày, chuyến đầu{" "}
+                <strong>03:00</strong>, chuyến cuối{" "}
+                <strong>19:00</strong>. Tổng đài đặt vé:{" "}
                 <a href="tel:0966896896" className="font-bold text-navy">
                   0966.896.896
                 </a>

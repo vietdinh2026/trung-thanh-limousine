@@ -11,8 +11,8 @@ const BENEFITS = [
   },
   {
     icon: "⏰",
-    title: "Chạy đúng giờ, đều mỗi giờ",
-    text: "1 tiếng/1 chuyến từ 4h đến 20h mỗi ngày, hành trình khoảng 2,5 đến 3 tiếng.",
+    title: "Chạy đúng giờ, 10 chuyến/ngày",
+    text: "10 chuyến cố định mỗi ngày: sáng 03:00 – 11:00, chiều 13:00 – 19:00. Hành trình khoảng 2,5 đến 3 tiếng.",
   },
   {
     icon: "📞",

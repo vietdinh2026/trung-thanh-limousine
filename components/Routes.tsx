@@ -1,5 +1,12 @@
 import Image from "next/image";
-import { PRICE_FRONT_SEAT, PRICE_VIP_SEAT, ROUTES, formatVnd } from "@/lib/data";
+import {
+  PRICE_BACK_SEAT,
+  PRICE_FRONT_SEAT,
+  PRICE_MIDDLE_SEAT,
+  PRICE_WHOLE_CAR,
+  ROUTES,
+  formatVnd,
+} from "@/lib/data";
 
 export default function Routes() {
   return (
@@ -12,8 +19,8 @@ export default function Routes() {
           Hai tuyến Limousine chạy mỗi ngày
         </h2>
         <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-          Xe DCAR Solati Limousine 9 chỗ bản thượng đỉnh, chạy 1 tiếng/1 chuyến
-          từ 4h đến 20h.
+          Xe DCAR Solati Limousine 9 chỗ bản thượng đỉnh, 10 chuyến cố định
+          mỗi ngày, từ 03:00 đến 19:00.
         </p>
       </div>
 
@@ -87,11 +94,19 @@ export default function Routes() {
                     <strong className="text-base text-navy">
                       {formatVnd(PRICE_FRONT_SEAT)}
                     </strong>
+                    {" · "}Ghế cuối{" "}
+                    <strong className="text-base text-navy">
+                      {formatVnd(PRICE_BACK_SEAT)}
+                    </strong>
                   </p>
                   <p className="text-sm text-slate-500">
-                    Ghế VIP{" "}
+                    Ghế giữa{" "}
                     <strong className="text-base text-navy">
-                      {formatVnd(PRICE_VIP_SEAT)}
+                      {formatVnd(PRICE_MIDDLE_SEAT)}
+                    </strong>
+                    {" · "}Thuê cả xe{" "}
+                    <strong className="text-base text-navy">
+                      {formatVnd(PRICE_WHOLE_CAR)}
                     </strong>
                   </p>
                 </div>

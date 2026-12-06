@@ -28,7 +28,7 @@ export default function News() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
             Tuyến Hà Nội ⇔ Hạ Long ⇔ Vân Đồn và Nội Bài ⇔ Hạ Long ⇔ Vân Đồn,
-            xe chạy 1 tiếng/1 chuyến từ 4h đến 20h mỗi ngày.
+            10 chuyến cố định mỗi ngày, từ 03:00 đến 19:00.
           </p>
           <button
             type="button"

@@ -68,8 +68,8 @@ export default function Footer() {
             Đặt vé nhanh
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-white/70">
-            Xe chạy 1 tiếng/1 chuyến từ 4h đến 20h. Đặt vé online để tổng đài
-            gọi lại xác nhận sau 1-5 phút.
+            Xe chạy 10 chuyến cố định mỗi ngày, từ 03:00 đến 19:00. Đặt vé
+            online để tổng đài gọi lại xác nhận sau 1-5 phút.
           </p>
           <a
             href="#dat-ve"

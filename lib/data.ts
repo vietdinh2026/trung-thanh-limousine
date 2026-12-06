@@ -1,4 +1,5 @@
-// Dữ liệu lấy từ site thật trungthanhlimousine.vn (xem ngày 2026-12-06).
+// Dữ liệu lấy từ site thật trungthanhlimousine.vn và 2 bảng giá/lịch chạy
+// mới nhất nhà xe gửi ngày 2026-12-06 (bao-gia.png, lich-chay.png).
 // Không bịa thêm giá, số điện thoại hay tuyến đường.
 
 export const COMPANY_NAME = "CÔNG TY TNHH VÀ DU LỊCH QUẢNG NINH";
@@ -15,8 +16,23 @@ export const EMAIL = "trungthanhlimousine@gmail.com";
 export const WEBSITE = "trungthanhlimousine.vn";
 export const WORKING_HOURS = "04:00 – 22:00 hàng ngày";
 
-export const PRICE_FRONT_SEAT = 260000;
-export const PRICE_VIP_SEAT = 300000;
+// Bảng giá theo bảng báo giá mới nhất của nhà xe (bao-gia.png, 2026-12-06)
+export const PRICE_FRONT_SEAT = 260000; // Ghế đầu
+export const PRICE_BACK_SEAT = 280000; // Ghế cuối
+export const PRICE_MIDDLE_SEAT = 300000; // Ghế giữa
+export const PRICE_WHOLE_CAR = 3000000; // Thuê cả xe
+
+export type SeatTier = {
+  id: "front" | "back" | "middle";
+  label: string;
+  price: number;
+};
+
+export const SEAT_TIERS: SeatTier[] = [
+  { id: "front", label: "Ghế đầu", price: PRICE_FRONT_SEAT },
+  { id: "back", label: "Ghế cuối", price: PRICE_BACK_SEAT },
+  { id: "middle", label: "Ghế giữa", price: PRICE_MIDDLE_SEAT },
+];
 
 export function formatVnd(n: number): string {
   return n.toLocaleString("vi-VN") + "đ";
@@ -46,7 +62,7 @@ export const ROUTES: Route[] = [
     to: "Hạ Long – Vân Đồn",
     distance: "160km – 200km",
     duration: "Khoảng 2,5 đến 3 tiếng",
-    frequency: "1 tiếng/1 chuyến, từ 4h đến 20h",
+    frequency: "10 chuyến/ngày, 03:00 – 19:00",
     pickup:
       "Hà Nội: đón/trả tận nơi. Hạ Long & Vân Đồn: đón/trả tận nơi, điểm giới hạn là Cảng Ao Tiên.",
     path: "Hà Nội ⇔ Cao tốc 5B Hà Nội – Hải Phòng ⇔ Cầu Bạch Đằng ⇔ Hạ Long ⇔ Vân Đồn",
@@ -61,7 +77,7 @@ export const ROUTES: Route[] = [
     to: "Hạ Long – Vân Đồn",
     distance: "160km – 200km",
     duration: "Khoảng 2,5 đến 3 tiếng",
-    frequency: "1 tiếng/1 chuyến, từ 4h đến 20h",
+    frequency: "10 chuyến/ngày, 03:00 – 19:00",
     pickup:
       "Hà Nội: đón/trả tận nơi. Hạ Long & Vân Đồn: đón/trả tận nơi, điểm giới hạn là Cảng Ao Tiên.",
     path: "Hà Nội ⇔ Cao tốc 5B Hà Nội – Hải Phòng ⇔ Cầu Bạch Đằng ⇔ Hạ Long ⇔ Vân Đồn",
@@ -70,10 +86,26 @@ export const ROUTES: Route[] = [
   },
 ];
 
-// Giờ khởi hành: mỗi giờ 1 chuyến, từ 04:00 đến 20:00
-export const DEPARTURE_TIMES: string[] = Array.from({ length: 17 }, (_, i) =>
-  String(i + 4).padStart(2, "0") + ":00"
-);
+// Giờ khởi hành: 10 chuyến cố định mỗi ngày theo bảng lịch chạy mới nhất
+// của nhà xe (lich-chay.png, 2026-12-06) — KHÔNG còn chạy mỗi giờ.
+export const DEPARTURES_MORNING: string[] = [
+  "03:00",
+  "05:00",
+  "07:00",
+  "09:00",
+  "11:00",
+];
+export const DEPARTURES_AFTERNOON: string[] = [
+  "13:00",
+  "15:00",
+  "17:00",
+  "18:00",
+  "19:00",
+];
+export const DEPARTURE_TIMES: string[] = [
+  ...DEPARTURES_MORNING,
+  ...DEPARTURES_AFTERNOON,
+];
 
 export const BOOKING_NOTICE =
   "Đây chỉ là yêu cầu đặt vé, vé sẽ được tổng đài 19008964 - 0966.896.896 - 02033.756.756 gọi lại để xác nhận sau 1-5 phút!";

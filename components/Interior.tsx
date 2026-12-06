@@ -1,25 +1,30 @@
 import Image from "next/image";
 
 /**
- * Ảnh nội thất gốc halong-limousine-1-2.jpg trên site thật đã trả 404
- * nên đã loại bỏ. Gallery dùng các ảnh thật còn tải được (banner + ảnh
- * tuyến) và 1 thẻ thông tin, không để ảnh hỏng.
+ * Ảnh nội thất thật do nhà xe gửi ngày 2026-12-06 (4 ảnh DCAR Solati):
+ * interior-1..4.jpg trong public/images/. Ảnh nội thất gốc trên site
+ * cũ đã 404 nên không dùng nữa.
  */
 const GALLERY = [
   {
-    src: "/images/banner.jpg",
-    alt: "Xe DCAR Solati Limousine 9 chỗ của nhà xe Trung Thành",
-    caption: "DCAR Solati Limousine 9 chỗ",
+    src: "/images/interior-1.jpg",
+    alt: "Khoang ghế VIP xe DCAR Solati Limousine Trung Thành với trần đèn sao",
+    caption: "Khoang ghế VIP rộng rãi",
   },
   {
-    src: "/images/route-1.jpg",
-    alt: "Nội thất xe Limousine Trung Thành tuyến Hà Nội – Hạ Long – Vân Đồn",
-    caption: "Khoang hành khách rộng rãi",
+    src: "/images/interior-2.jpg",
+    alt: "Ghế da cao cấp xe Limousine Trung Thành",
+    caption: "Ghế da cao cấp, êm ái",
   },
   {
-    src: "/images/route-2.jpg",
-    alt: "Nội thất xe Limousine Trung Thành tuyến Nội Bài – Hạ Long – Vân Đồn",
-    caption: "Ghế ngồi thoải mái trên hành trình dài",
+    src: "/images/interior-3.jpg",
+    alt: "Màn hình giải trí và khoang lái xe DCAR Solati Limousine Trung Thành",
+    caption: "Màn hình giải trí trên xe",
+  },
+  {
+    src: "/images/interior-4.jpg",
+    alt: "Khoang hành khách 9 chỗ xe DCAR Solati Limousine Trung Thành",
+    caption: "Khoang hành khách 9 chỗ",
   },
 ];
 
@@ -45,7 +50,7 @@ export default function Interior() {
             key={img.src}
             className="group overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-200"
           >
-            <div className="relative h-52 w-full overflow-hidden sm:h-60">
+            <div className="relative aspect-square w-full overflow-hidden">
               <Image
                 src={img.src}
                 alt={img.alt}
@@ -59,27 +64,27 @@ export default function Interior() {
             </figcaption>
           </figure>
         ))}
+      </div>
 
-        <div className="flex flex-col justify-center rounded-2xl bg-navy p-6 text-white shadow-md">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-6 text-white shadow-md sm:flex-row sm:items-center">
+        <div>
           <p className="text-xs font-bold uppercase tracking-widest text-gold-light">
             DCAR Solati · Bản thượng đỉnh
           </p>
           <h3 className="mt-2 text-xl font-bold leading-snug">
             Limousine 9 chỗ, chuẩn xe VIP
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/85">
-            <li>✓ 9 ghế ngồi rộng rãi</li>
-            <li>✓ Tuyến Hà Nội – Hạ Long – Vân Đồn</li>
-            <li>✓ Tuyến Nội Bài – Hạ Long – Vân Đồn</li>
-            <li>✓ Đón trả tận nơi</li>
-          </ul>
-          <a
-            href="#dat-ve"
-            className="mt-6 inline-block w-fit rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-light"
-          >
-            Đặt vé ngay →
-          </a>
+          <p className="mt-2 text-sm text-white/85">
+            Tuyến Hà Nội – Hạ Long – Vân Đồn · Tuyến Nội Bài – Hạ Long – Vân
+            Đồn · Đón trả tận nơi
+          </p>
         </div>
+        <a
+          href="#dat-ve"
+          className="inline-block shrink-0 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold-light"
+        >
+          Đặt vé ngay →
+        </a>
       </div>
     </section>
   );

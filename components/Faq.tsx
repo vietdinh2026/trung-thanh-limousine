@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: "Xe chạy vào những giờ nào? Đi mất bao lâu?",
-    a: "Xe chạy 1 tiếng/1 chuyến, từ 4h đến 20h mỗi ngày. Quãng đường 160km – 200km, thời gian di chuyển khoảng 2,5 đến 3 tiếng tùy tuyến và tình hình giao thông.",
+    a: "Xe chạy 10 chuyến cố định mỗi ngày: sáng 03:00, 05:00, 07:00, 09:00, 11:00; chiều 13:00, 15:00, 17:00, 18:00, 19:00. Quãng đường 160km – 200km, thời gian di chuyển khoảng 2,5 đến 3 tiếng tùy tuyến và tình hình giao thông.",
   },
   {
     q: "Muốn hủy/đổi vé hoặc mang theo hành lý cồng kềnh thì làm sao?",

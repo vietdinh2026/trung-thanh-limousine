@@ -5,19 +5,22 @@ import {
   BOOKING_NOTICE,
   DEPARTURE_TIMES,
   PRICE_FRONT_SEAT,
-  PRICE_VIP_SEAT,
+  PRICE_BACK_SEAT,
+  PRICE_MIDDLE_SEAT,
+  PRICE_WHOLE_CAR,
   ROUTES,
+  SEAT_TIERS,
   formatVnd,
 } from "@/lib/data";
 
-type SeatType = "front" | "vip";
+type SeatChoice = "front" | "back" | "middle" | "whole";
 
 export default function BookingForm() {
   const [routeId, setRouteId] = useState(ROUTES[0].id);
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("08:00");
+  const [time, setTime] = useState("07:00");
   const [seats, setSeats] = useState(1);
-  const [seatType, setSeatType] = useState<SeatType>("vip");
+  const [seatChoice, setSeatChoice] = useState<SeatChoice>("middle");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
@@ -25,8 +28,14 @@ export default function BookingForm() {
 
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const route = ROUTES.find((r) => r.id === routeId) ?? ROUTES[0];
-  const unitPrice = seatType === "vip" ? PRICE_VIP_SEAT : PRICE_FRONT_SEAT;
-  const total = unitPrice * seats;
+  const isWholeCar = seatChoice === "whole";
+  const unitPrice = isWholeCar
+    ? PRICE_WHOLE_CAR
+    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.price ?? PRICE_MIDDLE_SEAT);
+  const total = isWholeCar ? PRICE_WHOLE_CAR : unitPrice * seats;
+  const seatLabel = isWholeCar
+    ? "Thuê cả xe"
+    : (SEAT_TIERS.find((t) => t.id === seatChoice)?.label ?? "Ghế giữa");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -87,8 +96,9 @@ export default function BookingForm() {
           <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
             <dt className="font-semibold">Ghế</dt>
             <dd>
-              {seats} ghế {seatType === "vip" ? "VIP" : "đầu"} ×{" "}
-              {formatVnd(unitPrice)}
+              {isWholeCar
+                ? `Thuê cả xe – ${formatVnd(PRICE_WHOLE_CAR)}`
+                : `${seats} ghế ${seatLabel.toLowerCase()} × ${formatVnd(unitPrice)}`}
             </dd>
           </div>
           <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
@@ -127,8 +137,8 @@ export default function BookingForm() {
           Đặt vé Limousine
         </h2>
         <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-gold-dark">
-          Ghế đầu {formatVnd(PRICE_FRONT_SEAT)} · Ghế VIP{" "}
-          {formatVnd(PRICE_VIP_SEAT)}
+          Ghế đầu {formatVnd(PRICE_FRONT_SEAT)} · Ghế cuối{" "}
+          {formatVnd(PRICE_BACK_SEAT)} · Ghế giữa {formatVnd(PRICE_MIDDLE_SEAT)}
         </span>
       </div>
 
@@ -189,13 +199,17 @@ export default function BookingForm() {
           </label>
           <select
             id="seatType"
-            value={seatType}
-            onChange={(e) => setSeatType(e.target.value as SeatType)}
+            value={seatChoice}
+            onChange={(e) => setSeatChoice(e.target.value as SeatChoice)}
             className={inputClass}
           >
-            <option value="vip">Ghế VIP – {formatVnd(PRICE_VIP_SEAT)}</option>
-            <option value="front">
-              Ghế đầu – {formatVnd(PRICE_FRONT_SEAT)}
+            {SEAT_TIERS.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label} – {formatVnd(t.price)}
+              </option>
+            ))}
+            <option value="whole">
+              Thuê cả xe – {formatVnd(PRICE_WHOLE_CAR)}
             </option>
           </select>
         </div>
@@ -207,8 +221,9 @@ export default function BookingForm() {
           <select
             id="seats"
             value={seats}
+            disabled={isWholeCar}
             onChange={(e) => setSeats(Number(e.target.value))}
-            className={inputClass}
+            className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400`}
           >
             {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
@@ -216,6 +231,11 @@ export default function BookingForm() {
               </option>
             ))}
           </select>
+          {isWholeCar && (
+            <p className="mt-1.5 text-xs text-slate-500">
+              Thuê cả xe: giá trọn gói, không cần chọn số ghế.
+            </p>
+          )}
         </div>
 
         <div>
@@ -268,7 +288,9 @@ export default function BookingForm() {
           Tạm tính:{" "}
           <strong className="text-lg text-navy">{formatVnd(total)}</strong>{" "}
           <span className="text-slate-400">
-            ({seats} ghế × {formatVnd(unitPrice)})
+            {isWholeCar
+              ? "(thuê cả xe, trọn gói)"
+              : `(${seats} ghế × ${formatVnd(unitPrice)})`}
           </span>
         </span>
         <span className="text-slate-500">
