@@ -1,0 +1,287 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+  BOOKING_NOTICE,
+  DEPARTURE_TIMES,
+  PRICE_FRONT_SEAT,
+  PRICE_VIP_SEAT,
+  ROUTES,
+  formatVnd,
+} from "@/lib/data";
+
+type SeatType = "front" | "vip";
+
+export default function BookingForm() {
+  const [routeId, setRouteId] = useState(ROUTES[0].id);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("08:00");
+  const [seats, setSeats] = useState(1);
+  const [seatType, setSeatType] = useState<SeatType>("vip");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const route = ROUTES.find((r) => r.id === routeId) ?? ROUTES[0];
+  const unitPrice = seatType === "vip" ? PRICE_VIP_SEAT : PRICE_FRONT_SEAT;
+  const total = unitPrice * seats;
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!name.trim()) {
+      setError("Vui lòng nhập họ tên của bạn.");
+      return;
+    }
+    if (!/^0\d{9}$/.test(phone.replace(/[\s.]/g, ""))) {
+      setError(
+        "Số điện thoại chưa đúng. Vui lòng nhập số di động Việt Nam 10 số, bắt đầu bằng 0 (ví dụ: 0966896896)."
+      );
+      return;
+    }
+    if (!date) {
+      setError("Vui lòng chọn ngày đi.");
+      return;
+    }
+    setError("");
+    setDone(true);
+  }
+
+  function reset() {
+    setDone(false);
+    setName("");
+    setPhone("");
+    setDate("");
+  }
+
+  const inputClass =
+    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/40";
+  const labelClass = "mb-1.5 block text-sm font-semibold text-slate-700";
+
+  if (done) {
+    return (
+      <div
+        id="dat-ve"
+        className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center shadow-xl sm:p-8"
+      >
+        <p className="text-4xl" aria-hidden>
+          ✅
+        </p>
+        <h3 className="mt-3 text-xl font-bold text-emerald-800">
+          Đã nhận yêu cầu đặt vé của bạn!
+        </h3>
+        <dl className="mx-auto mt-5 max-w-md space-y-2 text-left text-sm text-slate-700">
+          <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
+            <dt className="font-semibold">Tuyến xe</dt>
+            <dd className="text-right">{route.name}</dd>
+          </div>
+          <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
+            <dt className="font-semibold">Ngày đi</dt>
+            <dd>{new Date(date + "T00:00:00").toLocaleDateString("vi-VN")}</dd>
+          </div>
+          <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
+            <dt className="font-semibold">Giờ khởi hành</dt>
+            <dd>{time}</dd>
+          </div>
+          <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
+            <dt className="font-semibold">Ghế</dt>
+            <dd>
+              {seats} ghế {seatType === "vip" ? "VIP" : "đầu"} ×{" "}
+              {formatVnd(unitPrice)}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-4 border-b border-emerald-100 pb-2">
+            <dt className="font-semibold">Hành khách</dt>
+            <dd>
+              {name} – {phone}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-4 text-base font-bold text-navy">
+            <dt>Tạm tính</dt>
+            <dd>{formatVnd(total)}</dd>
+          </div>
+        </dl>
+        <p className="mx-auto mt-5 max-w-lg rounded-lg bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+          ⚠️ {BOOKING_NOTICE}
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="mt-5 rounded-full border border-navy px-5 py-2 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white"
+        >
+          Đặt thêm vé khác
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      id="dat-ve"
+      onSubmit={handleSubmit}
+      className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-slate-200 sm:p-6"
+    >
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-bold text-navy sm:text-xl">
+          Đặt vé Limousine
+        </h2>
+        <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-gold-dark">
+          Ghế đầu {formatVnd(PRICE_FRONT_SEAT)} · Ghế VIP{" "}
+          {formatVnd(PRICE_VIP_SEAT)}
+        </span>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <label htmlFor="route" className={labelClass}>
+            Tuyến đường
+          </label>
+          <select
+            id="route"
+            value={routeId}
+            onChange={(e) => setRouteId(e.target.value)}
+            className={inputClass}
+          >
+            {ROUTES.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="date" className={labelClass}>
+            Ngày đi
+          </label>
+          <input
+            id="date"
+            type="date"
+            min={today}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="time" className={labelClass}>
+            Giờ khởi hành
+          </label>
+          <select
+            id="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className={inputClass}
+          >
+            {DEPARTURE_TIMES.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="seatType" className={labelClass}>
+            Loại ghế
+          </label>
+          <select
+            id="seatType"
+            value={seatType}
+            onChange={(e) => setSeatType(e.target.value as SeatType)}
+            className={inputClass}
+          >
+            <option value="vip">Ghế VIP – {formatVnd(PRICE_VIP_SEAT)}</option>
+            <option value="front">
+              Ghế đầu – {formatVnd(PRICE_FRONT_SEAT)}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="seats" className={labelClass}>
+            Số ghế
+          </label>
+          <select
+            id="seats"
+            value={seats}
+            onChange={(e) => setSeats(Number(e.target.value))}
+            className={inputClass}
+          >
+            {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n} ghế
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="name" className={labelClass}>
+            Họ tên
+          </label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Nguyễn Văn A"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div className="sm:col-span-2 lg:col-span-1">
+          <label htmlFor="phone" className={labelClass}>
+            Số điện thoại
+          </label>
+          <input
+            id="phone"
+            type="tel"
+            inputMode="numeric"
+            placeholder="09xx xxx xxx"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div className="flex items-end sm:col-span-2 lg:col-span-2">
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-gold px-6 py-3 text-base font-bold text-navy shadow transition hover:bg-gold-light sm:w-auto sm:px-10"
+          >
+            Đặt vé ngay →
+          </button>
+        </div>
+      </div>
+
+      {error && (
+        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+
+      <p className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="text-slate-500">
+          Tạm tính:{" "}
+          <strong className="text-lg text-navy">{formatVnd(total)}</strong>{" "}
+          <span className="text-slate-400">
+            ({seats} ghế × {formatVnd(unitPrice)})
+          </span>
+        </span>
+        <span className="text-slate-500">
+          Cần hỗ trợ? Gọi{" "}
+          <a href="tel:0966896896" className="font-bold text-navy underline">
+            0966.896.896
+          </a>
+        </span>
+      </p>
+
+      <p className="mt-3 rounded-lg bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-800 sm:text-sm">
+        ⚠️ {BOOKING_NOTICE}
+      </p>
+    </form>
+  );
+}
