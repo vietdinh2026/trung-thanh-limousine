@@ -91,23 +91,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Tổng tiền không hợp lệ." }, { status: 400 });
   }
 
-  const { data, error } = await supabase
-    .from("bookings")
-    .insert({
-      route,
-      departure_date: departureDate,
-      departure_time: departureTime,
-      seat_type: seatType,
-      seats: seatType === "whole" ? 1 : seats,
-      customer_name: customerName,
-      phone: phoneRaw,
-      total_price: totalPrice,
-      status: "pending",
-    })
-    .select("id")
-    .single();
+  // Tạo mã đơn trước rồi mới insert: anon KHÔNG có quyền SELECT trên
+  // bảng bookings (đúng thiết kế — khách không được đọc đơn của nhau),
+  // mà INSERT ... RETURNING của Postgres lại đòi quyền SELECT nên
+  // .select("id") sau insert luôn lỗi 42501 "permission denied".
+  // Sinh id ở server rồi trả về, không cần đọc lại dòng vừa tạo.
+  const bookingId = crypto.randomUUID();
+  const { error } = await supabase.from("bookings").insert({
+    id: bookingId,
+    route,
+    departure_date: departureDate,
+    departure_time: departureTime,
+    seat_type: seatType,
+    seats: seatType === "whole" ? 1 : seats,
+    customer_name: customerName,
+    phone: phoneRaw,
+    total_price: totalPrice,
+    status: "pending",
+  });
 
-  if (error || !data) {
+  if (error) {
     console.error("Supabase insert booking failed:", error?.message);
     return NextResponse.json(
       { error: "Không lưu được đơn đặt vé. Vui lòng thử lại." },
@@ -115,5 +118,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true, id: data.id }, { status: 201 });
+  return NextResponse.json({ ok: true, id: bookingId }, { status: 201 });
 }
